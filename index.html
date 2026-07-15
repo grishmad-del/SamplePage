@@ -1,10 +1,28 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>My First Web Page</title>
+    <meta charset="UTF-8">
+    <title>Heat Predictor</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>Welcome to GitHub Lab</h1>
-<p>This is a sample web page created for Git operations,</p>
+<div class="container">
+    <h2>Heat Predictor</h2>
+    <label>Unit: 
+        <select id="unit" onchange="toggleUnitLabel()">
+            <option value="F">°F</option>
+            <option value="C">°C</option>
+        </select>
+    </label>
+    <label id="tempLabel">Temp (°F): <input type="number" id="temperature" placeholder="90"></label>
+    <label>Humidity (%): <input type="number" id="humidity" placeholder="60"></label>
+    <button onclick="predictHeatRisk()">Calculate</button>
+    <div id="resultBox" class="result-box">
+        <div id="heatIndexDisplay" class="result-val">--</div>
+        <span id="riskBadge" class="risk-badge">Safe</span>
+        <div id="advice" class="recommendation"></div>
+    </div>
+</div>
+<script src="script.js"></script>
 </body>
 </html>
