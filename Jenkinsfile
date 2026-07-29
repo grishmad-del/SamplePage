@@ -1,37 +1,37 @@
 pipeline {
-agent any
+    agent any
 
-stages {
+    stages {
 
-stage(&#39;Checkout&#39;) {
-steps {
-git branch: &#39;main&#39;,
-url: &#39;https://gitlab.com/username/DemoApp.git&#39;
-}
-}
+        stage('Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://gitlab.com/somaiya-group8341931/SamplePage.git'
+            }
+        }
 
-stage(&#39;Build&#39;) {
-steps {
-sh &#39;mvn clean compile&#39;
-}
-}
+        stage('Build') {
+            steps {
+                sh 'mvn clean compile'
+            }
+        }
 
-stage(&#39;Test&#39;) {
-steps {
-sh &#39;mvn test&#39;
-}
-}
+        stage('Test') {
+            steps {
+                sh 'mvn test'
+            }
+        }
 
-stage(&#39;Package&#39;) {
-steps {
-sh &#39;mvn package&#39;
-}
-}
+        stage('Package') {
+            steps {
+                sh 'mvn package'
+            }
+        }
 
-stage(&#39;Deploy&#39;) {
-steps {
-echo &quot;Application Deployed Successfully&quot;
-}
-}
-}
+        stage('Deploy') {
+            steps {
+                echo 'Application Deployed Successfully'
+            }
+        }
+    }
 }
