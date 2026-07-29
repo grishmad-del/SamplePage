@@ -3,13 +3,6 @@ pipeline {
 
     stages {
 
-        stage('Checkout') {
-            steps {
-                git branch: 'main',
-                    url: 'https://gitlab.com/somaiya-group8341931/SamplePage.git'
-            }
-        }
-
         stage('Build') {
             steps {
                 sh 'mvn clean compile'
